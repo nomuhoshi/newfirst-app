@@ -173,7 +173,7 @@ L.append(lesson(6, "笔试题：有效的括号", "左括号压栈；右括号�
   fill("最后栈里不能剩左括号。输出：False", VP.replace("    return len(st) == 0", "    return {0}") + '\nprint(ok("(()"))', ["len(st) == 0", "True", "len(st) > 0", "len(st) == 1"], "len(st) == 0", {
     "True": "不看栈里还剩没剩：(() 剩一个 ( 没配上，却交回了 True。",
     "len(st) > 0": "反了：剩下了左括号才是无效的，这里交回 True。",
-    "len(st) == 1": "剩一个才算有效？(() 正好剩一个 (，交回 True。"},
+    "len(st) == 1": "变成了“正好剩一个才有效”：(() 正好剩一个 (，交回 True。"},
     "全部配完：栈是空的。"),
   choose("AI 只数了左右括号的个数是否相等。用哪个输入测试，能看出它错了？", 'def ok(s):\n    a = s.count("(")\n    b = s.count(")")\n    return a == b', "不一致", [
     ('ok(")(")', "个数相等，AI 交回 True；可是 ) 先来的时候前面没有 ( 配对，其实无效。不一致。", 'def ok(s):\n    a = s.count("(")\n    b = s.count(")")\n    return a == b\ndef rule(s):\n    st = []\n    for x in s:\n        if x == ")":\n            if len(st) == 0:\n                return False\n            st.pop()\n        else:\n            st.append(x)\n    return len(st) == 0\nprint("不一致" if ok(")(") != rule(")(") else "一致")'),
