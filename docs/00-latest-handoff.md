@@ -1,5 +1,15 @@
 # 最新交接入口（先读这个）
 
+## v2 交接（2026-11-30 JST，程序员 Opus）
+
+- **老大 2026-11-30 14:10 授权**：newfirst-app 的产品决策、开发、合并、发布节奏由程序员（Claude Opus）全权负责，不再逐项等批准。仍然守住：不把密码、密钥、token、进度码写进仓库或公开内容；不碰生产 Supabase、密钥、SMTP；CAPTCHA 关闭；正式 `codeTasksEnabled=[]`。tag / Release 程序员这边 403，由传话员代打。
+- **课程**：第二版主线（docs/59 §8）20 个单元全部上线，共 125 关、509 题（#170–#181）。第 21 单元「加练：动态规划」只是占位，显示“即将推出”（老大 2026-11-28：保持即将推出）。
+- **出题流程**：从 U8 起每个单元都有生成脚本 `scripts/make-unitN.py`（U9 没有，以 JSON 为准）。脚本调用 `scripts/unitgen.py`：答案由真实运行得出，错误选项和词块必须和正确输出不同，词块不能卡死，fill 只能有一个空，order 不超过 8 行。改题就改脚本，再重新运行。每个单元有 `tests/step8-uN.test.mjs`（内容检查、真实 Python 验证、两个浏览器逐关通关）。
+- **发布记录**：v1.0.0 之后的每个 PR 记在 `docs/release-checklist-v1.md` §6；v2 发布说明在 `docs/release-notes-v2.md`。
+- **性能结论（2026-11-30）**：首屏脚本 645 KB（gzip 后 186 KB），全部课程都打包在里面；代码编辑器的 369 KB 分块按需加载（代码题关闭时不会下载）。这次不拆课程包：省下的不到 100 KB（gzip 后），却要改离线缓存和地图加载，风险更大。
+- **等老大的**：iPhone 核查剩下的几项（进度码搬到主屏幕 App、第 7–20 单元的排版、声音）；反馈渠道的联系方式；云端账号要不要开通。
+
+
 ## 登录线最新交接（2026-11-25 23:09 JST，G-LOGIN-17）
 
 - **固定基线**：`19c966319b143783d51b6d5f34d3c7cd59d182dc`（#158 squash）；GPT1 本次核对 [main CI 45620765467](https://github.com/nomuhoshi/newfirst-app/actions/runs/45620765467) 的 HEAD 一致，build、mobile (chromium)、mobile (webkit)、deploy 全部 success。
