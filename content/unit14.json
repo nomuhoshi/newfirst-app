@@ -121,7 +121,7 @@
       "id": "U14L2",
       "title": "数据翻倍会怎样",
       "concept": "O(n) 线性、O(n²) 平方",
-      "story": "把数据量记作 n。一层循环走 n 次，步数跟 n 成正比，记作 O(n)：n 翻倍，步数也翻倍。两层循环各走 n 次，步数是 n × n，记作 O(n²)：n 翻倍，步数变成 4 倍。n 很大时，O(n²) 慢得多。",
+      "story": "把数据量记作 n。一层循环走 n 次，步数跟 n 成正比，记作 O(n)：n 翻倍，步数也翻倍。两层循环各走 n 次，步数是 n × n，记作 O(n²)：n 翻倍，步数变成 4 倍。n 很大时，O(n²) 慢得多。下面用 b // a 算倍数（// 是整除）。",
       "introCode": "def steps(n):\n    c = 0\n    for i in range(n):\n        c = c + 1\n    return c\nprint(steps(5))\nprint(steps(10))",
       "exercises": [
         {
